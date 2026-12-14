@@ -2,6 +2,7 @@
   "name": "kleja-app",
   "private": true,
   "type": "module",
+  "license": "Apache-2.0",
   "scripts": {
     "lexicons": "lex build --clear",
     "dev": "npm run lexicons && vite",
