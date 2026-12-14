@@ -1,3 +1,6 @@
 node_modules/
-src/lexicons/
 dist/
+src/lexicons/
+.env
+.env.*
+.DS_Store
