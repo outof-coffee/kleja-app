@@ -1,0 +1,33 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.listRequests",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["requests"],
+          "properties": {
+            "requests": {
+              "type": "array",
+              "items": { "type": "ref", "ref": "#requestView" }
+            }
+          }
+        }
+      }
+    },
+    "requestView": {
+      "type": "object",
+      "required": ["did", "uri", "request", "profile"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "uri": { "type": "string", "format": "at-uri" },
+        "handle": { "type": "string", "format": "handle" },
+        "request": { "type": "ref", "ref": "app.kleja.request" },
+        "profile": { "type": "ref", "ref": "app.kleja.profile" }
+      }
+    }
+  }
+}

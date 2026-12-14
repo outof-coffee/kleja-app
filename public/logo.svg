@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 283 700 410">
+  <mask id="fold">
+    <rect x="150" y="283" width="700" height="410" fill="white"/>
+    <path d="M280 615 A220 220 0 0 1 720 615" fill="none" stroke="black" stroke-width="28" stroke-linecap="round"/>
+  </mask>
+  <path fill="#E8A33D" mask="url(#fold)" d="
+    M180 640
+    Q135 555 210 500
+    Q205 405 300 390
+    Q340 305 430 330
+    Q500 265 570 330
+    Q660 305 700 390
+    Q795 405 790 500
+    Q865 555 820 640
+    Q820 680 775 680
+    L225 680
+    Q180 680 180 640
+    Z"/>
+</svg>

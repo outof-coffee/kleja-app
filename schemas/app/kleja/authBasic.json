@@ -1,0 +1,18 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.authBasic",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Use Kleja",
+      "detail": "Manage your Kleja profile and requests",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": ["app.kleja.profile", "app.kleja.request"]
+        }
+      ]
+    }
+  }
+}

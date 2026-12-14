@@ -1,0 +1,34 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.request",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["profile", "title", "text", "open", "createdAt"],
+        "properties": {
+          "profile": { "type": "string", "format": "at-uri" },
+          "title": { "type": "string" },
+          "text": { "type": "string" },
+          "open": { "type": "boolean" },
+          "langs": {
+            "type": "array",
+            "maxLength": 3,
+            "items": { "type": "string", "format": "language" }
+          },
+          "embed": {
+            "type": "union",
+            "refs": [
+              "app.kleja.embed.images",
+              "app.kleja.embed.files",
+              "app.bsky.embed.images"
+            ]
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

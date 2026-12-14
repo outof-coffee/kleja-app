@@ -1,0 +1,22 @@
+{
+  "name": "kleja-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lexicons": "lex build --clear",
+    "dev": "npm run lexicons && vite",
+    "build": "npm run lexicons && vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@atproto/lex": "^0.8.1",
+    "@atproto/oauth-client-browser": "^0.5.21",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.0"
+  }
+}

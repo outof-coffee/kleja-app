@@ -1,0 +1,46 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.profile",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": ["name", "description", "ways", "createdAt"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "avatar": {
+            "type": "blob",
+            "accept": ["image/png", "image/jpeg"],
+            "maxSize": 1000000
+          },
+          "ways": {
+            "type": "array",
+            "minLength": 1,
+            "items": { "type": "ref", "ref": "#way" }
+          },
+          "langs": {
+            "type": "array",
+            "maxLength": 3,
+            "items": { "type": "string", "format": "language" }
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    },
+    "way": {
+      "type": "object",
+      "required": ["kind", "link"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "knownValues": ["donate", "provide", "shoppingList"]
+        },
+        "link": { "type": "string", "format": "uri" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

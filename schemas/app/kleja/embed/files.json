@@ -1,0 +1,21 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.embed.files",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": ["files"],
+      "properties": {
+        "files": { "type": "array", "items": { "type": "ref", "ref": "#file" } }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "blob" },
+        "name": { "type": "string" }
+      }
+    }
+  }
+}

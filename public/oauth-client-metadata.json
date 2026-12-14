@@ -1,0 +1,12 @@
+{
+  "client_id": "https://kleja.app/oauth-client-metadata.json",
+  "client_name": "Kleja",
+  "client_uri": "https://kleja.app",
+  "redirect_uris": ["https://kleja.app/"],
+  "scope": "atproto include:app.kleja.authBasic repo:site.standard.publication repo:site.standard.document blob:image/* rpc:app.kleja.getProfile?aud=did:web:api.kleja.app%23kleja_appview",
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "application_type": "web",
+  "dpop_bound_access_tokens": true
+}

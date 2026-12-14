@@ -1,0 +1,21 @@
+{
+  "lexicon": 1,
+  "id": "app.kleja.embed.images",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": ["images"],
+      "properties": {
+        "images": { "type": "array", "items": { "type": "ref", "ref": "#image" } }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["image", "alt"],
+      "properties": {
+        "image": { "type": "blob", "accept": ["image/*"] },
+        "alt": { "type": "string" }
+      }
+    }
+  }
+}
