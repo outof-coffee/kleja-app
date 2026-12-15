@@ -10,6 +10,7 @@ interface Item {
   profile: { name: string; ways: { kind: string; link: string; note?: string }[] }
 }
 
+const { did } = defineProps<{ did?: string }>()
 const api = import.meta.env.DEV ? '' : 'https://api.kleja.app'
 const labels: Record<string, string> = { donate: 'Donate', provide: 'Provide', shoppingList: 'Shopping list' }
 const items = ref<Item[]>()
@@ -19,7 +20,8 @@ const safe = (link: string) => (/^https?:\/\//i.test(link) ? link : undefined)
 
 onMounted(async () => {
   try {
-    const response = await fetch(`${api}/xrpc/app.kleja.listRequests`)
+    const query = did ? `?did=${encodeURIComponent(did)}` : ''
+    const response = await fetch(`${api}/xrpc/app.kleja.listRequests${query}`)
     if (!response.ok) throw new Error(`requests returned ${response.status}`)
     items.value = (await response.json()).requests
   } catch (cause) {
@@ -30,7 +32,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="tabs" role="tablist">
+  <div v-if="!did" class="tabs" role="tablist">
     <button type="button" role="tab" aria-selected="true">Feed</button>
   </div>
   <p v-if="failed" role="alert">Could not load requests.</p>

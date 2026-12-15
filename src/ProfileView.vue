@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ProfileForm from './ProfileForm.vue'
+import RequestList from './RequestList.vue'
 import { client, type Profile, saved } from './session.ts'
 
 const route = useRoute()
@@ -87,6 +88,7 @@ onMounted(async () => {
       <button v-if="profile" class="pill" type="button" @click="share">Share</button>
     </div>
     <p v-if="shared" role="status">{{ shared }} {{ shareUrl }}</p>
+    <RequestList v-if="profile" :did="did" />
   </template>
   <dialog v-if="mine" ref="dialog" @close="editing = false">
     <ProfileForm v-if="editing" @close="dialog?.close()" />
