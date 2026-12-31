@@ -9,7 +9,7 @@ body {
 }
 header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 header img { width: 7rem; }
-h1, legend { color: #E8A33D; }
+h1, h3, legend { color: #E8A33D; }
 input, textarea, select, button, nav a, a.button { font: inherit; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 0; }
 button, article a, nav a, a.button { background: #E8A33D; color: #222222; cursor: pointer; }
 nav a, a.button { display: inline-block; text-decoration: none; }
@@ -21,16 +21,19 @@ article a { display: inline-block; margin: 0 0.5rem 0.5rem 0; padding: 0.5rem 0.
 .profile { gap: 1rem; }
 fieldset { border: 1px solid #E8A33D; border-radius: 0.75rem; padding: 1rem; }
 .picture { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
-.about { white-space: pre-wrap; }
+.about, .request-text { white-space: pre-wrap; }
 dialog { width: min(36rem, 100% - 2rem); box-sizing: border-box; border: 1px solid #E8A33D; border-radius: 0.75rem; padding: 1.5rem; background: #660066; color: #ffffff; }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 dialog h2 { color: #E8A33D; }
 .request { overflow: hidden; }
 .request .who { display: block; margin: -1rem -1rem 0; padding: 0.75rem 1rem; border-radius: 0; font-weight: 600; background: #fbe7c0; color: #222222; }
-.request a:not(.who), .pill { padding: 0.15rem 0.75rem; border-radius: 0.75rem; font-size: 0.875rem; }
+.request .title-link { background: none; color: #222222; padding: 0; margin: 0; font-weight: inherit; text-decoration: underline; }
+.request a:not(.who):not(.title-link), .pill { padding: 0.15rem 0.75rem; border-radius: 0.75rem; font-size: 0.875rem; }
+.verified { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 700; background: #660066; color: #ffffff; vertical-align: middle; }
+.person h2 .verified { background: #660066; color: #ffffff; }
 .icon { width: 1.5rem; height: 1.5rem; fill: currentColor; vertical-align: middle; }
 .tabs { display: flex; margin: 0 0 1rem; border-bottom: 1px solid #E8A33D; }
-.tabs button { background: none; color: #E8A33D; border-radius: 0; border-bottom: 3px solid #E8A33D; font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.tabs span { color: #E8A33D; padding: 0.5rem 0.75rem; border-bottom: 3px solid #E8A33D; font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
 .custom { display: inline-block; margin: 0 0.5rem 0.5rem 0; padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: #fbe7c0; color: #222222; }
 .cancel { margin-top: 1rem; }
 .handle { display: block; font-weight: 400; }
@@ -38,6 +41,7 @@ dialog h2 { color: #E8A33D; }
 .side { flex-direction: column; align-self: flex-start; min-width: 6rem; }
 main { flex: 1; min-width: 0; }
 .side a { display: flex; align-items: center; gap: 0.5rem; }
+[hidden] { display: none !important; }
 @media (max-width: 40rem) {
   .layout { gap: 0.75rem; }
   .side { min-width: 0; }

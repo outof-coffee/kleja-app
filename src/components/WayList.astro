@@ -1,0 +1,35 @@
+---
+import type { Profile } from '../lib/xrpc.ts'
+import { safeLink, wayLabel } from '../lib/ways.ts'
+
+interface Props {
+  ways: Profile['ways']
+  asParagraphs?: boolean
+}
+
+const { ways, asParagraphs = false } = Astro.props
+---
+{asParagraphs
+  ? ways.map((way) => (
+      <p>
+        {way.kind === 'custom' ? (
+          <mark class="custom">{way.note}</mark>
+        ) : (
+          <>
+            <a class="pill" href={safeLink(way.link)} target="_blank" rel="noopener noreferrer">
+              {wayLabel(way.kind)}
+            </a>
+            {way.note && ` ${way.note}`}
+          </>
+        )}
+      </p>
+    ))
+  : ways.map((way) =>
+      way.kind === 'custom' ? (
+        <mark class="custom">{way.note}</mark>
+      ) : (
+        <a href={safeLink(way.link)} target="_blank" rel="noopener noreferrer">
+          {wayLabel(way.kind)}
+        </a>
+      ),
+    )}

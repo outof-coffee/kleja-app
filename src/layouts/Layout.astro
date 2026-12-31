@@ -1,0 +1,93 @@
+---
+import { loadWebConfig } from '../lib/config.ts'
+import '../style.css'
+
+interface Props {
+  title: string
+  description?: string
+  canonicalPath: string
+  ogType?: 'website' | 'profile' | 'article'
+  ogTitle?: string
+  ogImage?: string
+  publicationUri?: string
+  documentUri?: string
+}
+
+const config = loadWebConfig()
+const {
+  title,
+  description = 'Mutual aid profiles and requests on Kleja.',
+  canonicalPath,
+  ogType = 'website',
+  ogTitle = title,
+  ogImage = `${config.siteUrl}/kleja-flat-pfp.png`,
+  publicationUri,
+  documentUri,
+} = Astro.props
+
+const canonicalUrl = `${config.siteUrl}${canonicalPath}`
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta property="og:type" content={ogType}>
+  <meta property="og:site_name" content="Kleja">
+  <meta property="og:title" content={ogTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  {publicationUri && <link rel="site.standard.publication" href={publicationUri}>}
+  {documentUri && <link rel="site.standard.document" href={documentUri}>}
+</head>
+<body
+  data-site-url={config.siteUrl}
+  data-public-api-url={config.publicApiUrl}
+  data-handle-resolver={config.handleResolver}
+>
+  <header>
+    <a href="/" aria-label="Kleja home"><img src="/logo.svg" alt="Kleja logo"></a>
+    <nav id="signed-in-nav" hidden>
+      <a href="/request/new" aria-label="Post a request" title="Post a request">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+      </a>
+      <button id="sign-out-btn" type="button">Sign out</button>
+    </nav>
+    <form id="sign-in-form" class="sign-in">
+      <input id="sign-in-handle" name="handle" required aria-label="Your handle" placeholder="user.outof.coffee">
+      <button type="submit">Sign in</button>
+    </form>
+  </header>
+  <p id="auth-error" role="alert" hidden></p>
+  <div class="layout">
+    <nav class="side">
+      <a href="/" aria-label="Home" title="Home">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+        </svg>
+        <span class="label">Home</span>
+      </a>
+      <a id="own-profile-link" href="/" aria-label="Profile" title="Profile" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </svg>
+        <span class="label">Profile</span>
+      </a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+  </div>
+  <script>
+    import '../client/app.ts'
+  </script>
+</body>
+</html>

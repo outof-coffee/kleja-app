@@ -13,9 +13,20 @@
       },
       "output": {
         "encoding": "application/json",
-        "schema": { "type": "ref", "ref": "app.kleja.profile" }
+        "schema": { "type": "ref", "ref": "#profileView" }
       },
       "errors": [{ "name": "ProfileNotFound" }]
+    },
+    "profileView": {
+      "type": "object",
+      "required": ["did", "verified", "profile"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "handle": { "type": "string", "format": "handle" },
+        "verified": { "type": "boolean" },
+        "publication": { "type": "string", "format": "at-uri" },
+        "profile": { "type": "ref", "ref": "app.kleja.profile" }
+      }
     }
   }
 }

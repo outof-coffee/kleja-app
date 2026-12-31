@@ -4,6 +4,12 @@
   "defs": {
     "main": {
       "type": "query",
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "did": { "type": "string", "format": "did" }
+        }
+      },
       "output": {
         "encoding": "application/json",
         "schema": {
@@ -20,11 +26,12 @@
     },
     "requestView": {
       "type": "object",
-      "required": ["did", "uri", "request", "profile"],
+      "required": ["did", "uri", "verified", "request", "profile"],
       "properties": {
         "did": { "type": "string", "format": "did" },
         "uri": { "type": "string", "format": "at-uri" },
         "handle": { "type": "string", "format": "handle" },
+        "verified": { "type": "boolean" },
         "request": { "type": "ref", "ref": "app.kleja.request" },
         "profile": { "type": "ref", "ref": "app.kleja.profile" }
       }
