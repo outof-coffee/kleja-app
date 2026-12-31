@@ -59,6 +59,29 @@ function showError(message: string): void {
   banner.hidden = !message
 }
 
+function reportClientError(context: string, cause: unknown): void {
+  const err = cause instanceof Error ? cause : undefined
+  const params =
+    cause && typeof cause === 'object' && 'params' in cause && cause.params instanceof URLSearchParams
+      ? cause.params
+      : undefined
+
+  const payload = {
+    context,
+    name: err?.name ?? typeof cause,
+    message: err?.message ?? String(cause),
+    oauthError: params?.get('error') ?? undefined,
+    oauthDescription: params?.get('error_description') ?? undefined,
+  }
+
+  void fetch('/api/client-error', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  }).catch(() => {})
+}
+
 function wireShareButtons(): void {
   const statusEl = document.querySelector<HTMLElement>('#share-status')
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-share-url]')) {
@@ -499,6 +522,7 @@ async function boot(): Promise<void> {
       await oauth.signIn(handle)
     } catch (cause) {
       console.error(cause)
+      reportClientError('oauth.signIn', cause)
       showError('Could not sign in with that handle.')
     }
   })
@@ -526,6 +550,7 @@ async function boot(): Promise<void> {
     }
   } catch (cause) {
     console.error(cause)
+    reportClientError('oauth.init', cause)
     showError('Sign-in is not available right now.')
   }
 
