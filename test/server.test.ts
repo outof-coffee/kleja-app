@@ -162,6 +162,15 @@ test('Astro SSR renders OpenGraph cards, verification, standard.site links, 404s
         const missingRequest = await fetch(`${webBase}/profile/${did}/request/3l2s5t6u7v999`)
         assert.equal(missingRequest.status, 404)
 
+        delete process.env.LOG_CLIENT_ERRORS
+        const errDisabled = await fetch(`${webBase}/api/client-error`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ context: 'oauth.init', name: 'Error', message: 'ignored' }),
+        })
+        assert.equal(errDisabled.status, 404)
+
+        process.env.LOG_CLIENT_ERRORS = '1'
         const errOk = await fetch(`${webBase}/api/client-error`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -175,6 +184,7 @@ test('Astro SSR renders OpenGraph cards, verification, standard.site links, 404s
           body: 'x'.repeat(3000),
         })
         assert.equal(errBig.status, 413)
+        delete process.env.LOG_CLIENT_ERRORS
 
         corruptSchema = true
         const invalidFeed = await fetch(`${webBase}/`)

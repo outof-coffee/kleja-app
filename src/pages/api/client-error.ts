@@ -9,6 +9,10 @@ function clean(value: unknown, max = 300): string | undefined {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  if (process.env.LOG_CLIENT_ERRORS !== '1') {
+    return new Response(null, { status: 404 })
+  }
+
   try {
     const raw = await request.text()
     if (raw.length > MAX_BYTES) {
