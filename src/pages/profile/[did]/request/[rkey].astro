@@ -1,0 +1,75 @@
+---
+import { l } from '@atproto/lex'
+import WayList from '../../../../components/WayList.astro'
+import Layout from '../../../../layouts/Layout.astro'
+import { loadWebConfig } from '../../../../lib/config.ts'
+import { avatarImageUrl, loadProfile, loadRequest } from '../../../../lib/xrpc.ts'
+
+const config = loadWebConfig()
+const rawDid = Astro.params.did ?? ''
+const rawRkey = Astro.params.rkey ?? ''
+
+const validParams = l.isDidString(rawDid) && l.isRecordKeyString(rawRkey)
+if (!validParams) {
+  Astro.response.status = 404
+}
+
+const requestRes = validParams
+  ? await loadRequest(config.internalApiUrl, rawDid, rawRkey)
+  : { status: 'not_found' as const }
+
+const profileRes =
+  validParams && requestRes.status === 'ok'
+    ? await loadProfile(config.internalApiUrl, rawDid)
+    : undefined
+
+if (requestRes.status === 'error' || profileRes?.status === 'error') {
+  Astro.response.status = 502
+} else if (requestRes.status === 'not_found') {
+  Astro.response.status = 404
+}
+
+const view = requestRes.status === 'ok' ? requestRes.view : undefined
+const publicationUri = profileRes?.status === 'ok' ? profileRes.view.publication : undefined
+const documentUri = view && publicationUri ? `at://${view.did}/site.standard.document/${rawRkey}` : undefined
+const canonicalPath = validParams
+  ? `/profile/${rawDid}/request/${rawRkey}`
+  : `/profile/${encodeURIComponent(rawDid)}/request/${encodeURIComponent(rawRkey)}`
+const shareUrl = `${config.siteUrl}/profile/${rawDid}/request/${rawRkey}`
+const imageUrl = view
+  ? avatarImageUrl(config.publicApiUrl, config.siteUrl, view.did, view.profile)
+  : undefined
+---
+<Layout
+  title={view ? `${view.request.title} - ${view.profile.name} - Kleja` : 'Request - Kleja'}
+  description={view?.request.text ?? 'Kleja request'}
+  canonicalPath={canonicalPath}
+  ogType={view ? 'article' : 'website'}
+  ogTitle={view ? `${view.request.title} — ${view.profile.name}` : 'Kleja'}
+  ogImage={imageUrl}
+  publicationUri={publicationUri}
+  documentUri={documentUri}
+>
+  {requestRes.status === 'error' || profileRes?.status === 'error' ? (
+    <p role="alert">Could not load this request.</p>
+  ) : !view ? (
+    <p>Request not found.</p>
+  ) : (
+    <>
+      <article class="request">
+        <a class="who" href={`/profile/${view.did}`}>
+          {view.profile.name}
+          {view.verified && <span class="verified" title="Verified by Kleja">Verified</span>}
+          {view.handle && <small class="handle">@{view.handle}</small>}
+        </a>
+        <h1>{view.request.title}</h1>
+        <p class="request-text">{view.request.text}</p>
+        <WayList ways={view.profile.ways} />
+      </article>
+      <div class="actions">
+        <button class="pill" type="button" data-share-url={shareUrl}>Share</button>
+      </div>
+      <p id="share-status" role="status" hidden></p>
+    </>
+  )}
+</Layout>

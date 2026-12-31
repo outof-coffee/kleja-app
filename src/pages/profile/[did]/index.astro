@@ -1,0 +1,119 @@
+---
+import { l } from '@atproto/lex'
+import RequestCard from '../../../components/RequestCard.astro'
+import WayList from '../../../components/WayList.astro'
+import Layout from '../../../layouts/Layout.astro'
+import { loadWebConfig } from '../../../lib/config.ts'
+import { LIMITS } from '../../../lib/limits.ts'
+import { safeLink } from '../../../lib/ways.ts'
+import { avatarImageUrl, loadProfile, loadRequests } from '../../../lib/xrpc.ts'
+
+const config = loadWebConfig()
+const rawDid = Astro.params.did ?? ''
+
+if (!l.isDidString(rawDid)) {
+  Astro.response.status = 404
+}
+
+const did = l.isDidString(rawDid) ? rawDid : undefined
+const profileRes = did ? await loadProfile(config.internalApiUrl, did) : { status: 'not_found' as const }
+const requestsRes =
+  did && profileRes.status === 'ok'
+    ? await loadRequests(config.internalApiUrl, did)
+    : { status: 'ok' as const, requests: [] }
+
+if (profileRes.status === 'error' || requestsRes.status === 'error') {
+  Astro.response.status = 502
+} else if (profileRes.status === 'not_found') {
+  Astro.response.status = 404
+}
+
+const view = profileRes.status === 'ok' ? profileRes.view : undefined
+const profile = view?.profile
+const canonicalPath = `/profile/${did ?? encodeURIComponent(rawDid)}`
+const shareUrl = `${config.siteUrl}/profile/${rawDid}`
+const imageUrl = view ? avatarImageUrl(config.publicApiUrl, config.siteUrl, view.did, profile) : undefined
+
+const initialProfileJson = profile
+  ? JSON.stringify({
+      name: profile.name,
+      description: profile.description,
+      ways: profile.ways.map((w) => ({
+        kind: w.kind,
+        link: w.kind === 'custom' ? '' : (safeLink(w.link) ?? ''),
+        note: w.note ?? '',
+      })),
+    })
+  : ''
+---
+<Layout
+  title={profile ? `${profile.name} - Kleja` : 'Profile - Kleja'}
+  description={profile?.description ?? 'Kleja profile'}
+  canonicalPath={canonicalPath}
+  ogType={profile ? 'profile' : 'website'}
+  ogTitle={profile ? profile.name : 'Kleja'}
+  ogImage={imageUrl}
+  publicationUri={view?.publication}
+>
+  <div id="profile-page" data-profile-did={did ?? ''} data-initial-profile={initialProfileJson}>
+    {profileRes.status === 'error' || requestsRes.status === 'error' ? (
+      <p role="alert">Could not load this profile.</p>
+    ) : view && profile ? (
+      <>
+        <article class="person">
+          {profile.avatar && <img class="picture" src={imageUrl} alt="">}
+          <h2>
+            {profile.name}
+            {view.verified && <span class="verified" title="Verified by Kleja">Verified</span>}
+            {view.handle && <small class="handle">@{view.handle}</small>}
+          </h2>
+          <p class="about">{profile.description}</p>
+          <WayList ways={profile.ways} asParagraphs={true} />
+        </article>
+        <div class="actions">
+          <button id="edit-profile-btn" class="pill" type="button" hidden>Edit profile</button>
+          <button class="pill" type="button" data-share-url={shareUrl}>Share</button>
+        </div>
+        <p id="share-status" role="status" hidden></p>
+        {requestsRes.requests.length > 0 && (
+          <section aria-label="Open requests">
+            <h3>Open requests</h3>
+            {requestsRes.requests.map((item) => <RequestCard item={item} />)}
+          </section>
+        )}
+      </>
+    ) : (
+      <>
+        <p id="empty-profile-msg">This profile is empty.</p>
+        <div class="actions">
+          <button id="edit-profile-btn" class="pill" type="button" hidden>Edit profile</button>
+        </div>
+      </>
+    )}
+
+    <dialog id="profile-dialog">
+      <h2>Edit profile</h2>
+      <form id="profile-form" class="profile">
+        <label>
+          Name (max {LIMITS.profileName})
+          <input id="profile-name" name="name" required maxlength={LIMITS.profileName * 4}>
+        </label>
+        <label>
+          About (max {LIMITS.profileDescription})
+          <textarea id="profile-description" name="description" required rows="5"></textarea>
+        </label>
+        <label>
+          Picture (PNG or JPEG)
+          <input id="profile-avatar" type="file" accept="image/png,image/jpeg">
+        </label>
+        <div id="ways-container" class="profile"></div>
+        <button id="add-way-btn" type="button">Add another way</button>
+        <button id="save-profile-btn" type="submit">Save profile</button>
+      </form>
+      <p id="profile-form-status" role="status" hidden></p>
+      <div class="profile cancel">
+        <button id="cancel-profile-btn" type="button">Cancel</button>
+      </div>
+    </dialog>
+  </div>
+</Layout>

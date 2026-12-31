@@ -1,0 +1,23 @@
+---
+import { rkeyFromAtUri, type RequestView } from '../lib/xrpc.ts'
+import WayList from './WayList.astro'
+
+interface Props {
+  item: RequestView
+}
+
+const { item } = Astro.props
+const rkey = rkeyFromAtUri(item.uri)
+---
+<article class="request">
+  <a class="who" href={`/profile/${item.did}`}>
+    {item.profile.name}
+    {item.verified && <span class="verified" title="Verified by Kleja">Verified</span>}
+    {item.handle && <small class="handle">@{item.handle}</small>}
+  </a>
+  <h2>
+    <a class="title-link" href={`/profile/${item.did}/request/${rkey}`}>{item.request.title}</a>
+  </h2>
+  <p class="request-text">{item.request.text}</p>
+  <WayList ways={item.profile.ways} />
+</article>

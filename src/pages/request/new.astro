@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { LIMITS } from '../../lib/limits.ts'
+---
+<Layout title="Post a request - Kleja" canonicalPath="/request/new">
+  <h1>Post a request</h1>
+  <div id="request-new-page">
+    <p id="request-loading">Loading...</p>
+
+    <div id="request-needs-signin" hidden>
+      <p>Sign in above to post a request.</p>
+    </div>
+
+    <div id="request-needs-profile" hidden>
+      <p>Save your profile before posting a request.</p>
+      <div class="actions">
+        <a id="request-profile-link" class="button" href="/">Your profile</a>
+      </div>
+    </div>
+
+    <form id="request-form" class="profile" hidden>
+      <label>
+        Title (max {LIMITS.requestTitle})
+        <input id="request-title" name="title" required maxlength={LIMITS.requestTitle * 4}>
+      </label>
+      <label>
+        Request (max {LIMITS.requestText})
+        <textarea id="request-text" name="text" required rows="5"></textarea>
+      </label>
+      <button id="post-request-btn" type="submit">Post request</button>
+    </form>
+
+    <p id="request-status" role="status" hidden></p>
+  </div>
+</Layout>

@@ -9,8 +9,16 @@
         "type": "object",
         "required": ["name", "description", "ways", "createdAt"],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": "string" },
+          "name": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 10000,
+            "maxGraphemes": 1000
+          },
           "avatar": {
             "type": "blob",
             "accept": ["image/png", "image/jpeg"],
@@ -36,10 +44,14 @@
       "properties": {
         "kind": {
           "type": "string",
-          "knownValues": ["donate", "provide", "shoppingList"]
+          "knownValues": ["donate", "provide", "shoppingList", "custom"]
         },
         "link": { "type": "string", "format": "uri" },
-        "note": { "type": "string" }
+        "note": {
+          "type": "string",
+          "maxLength": 1400,
+          "maxGraphemes": 140
+        }
       }
     }
   }

@@ -8,6 +8,7 @@
     "app.kleja.embed.files",
     "app.kleja.embed.images",
     "app.kleja.getProfile",
+    "app.kleja.getRequest",
     "app.kleja.listRequests",
     "app.kleja.profile",
     "app.kleja.request",
@@ -41,19 +42,23 @@
     },
     "app.kleja.getProfile": {
       "uri": "file://./schemas/app/kleja/getProfile.json",
-      "cid": "bafyreicseylmljohk3khwg372niljvdyhb5bmt42oixhfz7fwub7awsjzm"
+      "cid": "bafyreiebf2nfbig6ic4ncmb4drvkwpqd22ep2s2v5u3vtqzkrlaojcogoe"
+    },
+    "app.kleja.getRequest": {
+      "uri": "file://./schemas/app/kleja/getRequest.json",
+      "cid": "bafyreia5jgqmpi4excqxmsht7mxlwkvbzgiv4znc7onmc2xvsspzwzo3x4"
     },
     "app.kleja.listRequests": {
       "uri": "file://./schemas/app/kleja/listRequests.json",
-      "cid": "bafyreicy3vmieeju25hkuthskv7wuprxwy7wuucv6lvivyqx5xivz7myae"
+      "cid": "bafyreieqo6t4p3sq2lsa72rtrhdja63xtmkdbev3qia6a6vvkdyatpboae"
     },
     "app.kleja.profile": {
       "uri": "file://./schemas/app/kleja/profile.json",
-      "cid": "bafyreies66vrwruptxtgr2niovecib7eog56hoic7mxq5j6wizvlhsiive"
+      "cid": "bafyreibru7szc4fuehgw4cpzbtqota5lbloaf3segwhsa3gm5pjwsiervi"
     },
     "app.kleja.request": {
       "uri": "file://./schemas/app/kleja/request.json",
-      "cid": "bafyreig2l5ygftx2edyzssjoyqaibcshf6g5p7xcvatgdrg4jwbxxsk54m"
+      "cid": "bafyreicwruvviwtx6p2ne52gt74khuboc3ie3k6g3hdx4yefcrsrfdqmka"
     },
     "com.atproto.label.defs": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.label.defs",

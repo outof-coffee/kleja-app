@@ -10,8 +10,16 @@
         "required": ["profile", "title", "text", "open", "createdAt"],
         "properties": {
           "profile": { "type": "string", "format": "at-uri" },
-          "title": { "type": "string" },
-          "text": { "type": "string" },
+          "title": {
+            "type": "string",
+            "maxLength": 1200,
+            "maxGraphemes": 120
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 15000,
+            "maxGraphemes": 1500
+          },
           "open": { "type": "boolean" },
           "langs": {
             "type": "array",
