@@ -162,6 +162,20 @@ test('Astro SSR renders OpenGraph cards, verification, standard.site links, 404s
         const missingRequest = await fetch(`${webBase}/profile/${did}/request/3l2s5t6u7v999`)
         assert.equal(missingRequest.status, 404)
 
+        const errOk = await fetch(`${webBase}/api/client-error`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ context: 'oauth.init', name: 'OAuthCallbackError', message: 'test' }),
+        })
+        assert.equal(errOk.status, 204)
+
+        const errBig = await fetch(`${webBase}/api/client-error`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: 'x'.repeat(3000),
+        })
+        assert.equal(errBig.status, 413)
+
         corruptSchema = true
         const invalidFeed = await fetch(`${webBase}/`)
         assert.equal(invalidFeed.status, 502)
