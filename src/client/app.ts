@@ -528,16 +528,25 @@ async function boot(): Promise<void> {
   const signOutBtn = document.querySelector<HTMLButtonElement>('#sign-out-btn')
   const ownProfileLink = document.querySelector<HTMLAnchorElement>('#own-profile-link')
 
+  let signingIn = false
+
   signInForm?.addEventListener('submit', async (event) => {
     event.preventDefault()
+
+    if (signingIn) return
+    signingIn = true
     showError('')
     const handle = handleInput?.value.trim().replace(/^@/, '') ?? ''
-    if (!handle) return
+    if (!handle) {
+      signingIn = false
+      return
+    }
     if (signInBtn) signInBtn.disabled = true
     try {
       const oauth = await getOAuthClient()
       await oauth.signIn(handle)
     } catch (cause) {
+      signingIn = false
       console.error(cause)
       reportClientError('oauth.signIn', cause)
       showError('Could not sign in with that handle.')
