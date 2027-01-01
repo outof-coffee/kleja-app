@@ -61,15 +61,26 @@ function showError(message: string): void {
 
 function reportClientError(context: string, cause: unknown): void {
   const err = cause instanceof Error ? cause : undefined
+  const nested = err?.cause instanceof Error ? err.cause : undefined
   const params =
     cause && typeof cause === 'object' && 'params' in cause && cause.params instanceof URLSearchParams
       ? cause.params
       : undefined
+  const response =
+    cause && typeof cause === 'object' && 'response' in cause && cause.response instanceof Response
+      ? cause.response
+      : err?.cause && typeof err.cause === 'object' && 'response' in err.cause && err.cause.response instanceof Response
+        ? err.cause.response
+        : undefined
 
   const payload = {
     context,
     name: err?.name ?? typeof cause,
     message: err?.message ?? String(cause),
+    causeName: nested?.name,
+    causeMessage: nested?.message,
+    responseUrl: response?.url || undefined,
+    responseStatus: response?.status,
     oauthError: params?.get('error') ?? undefined,
     oauthDescription: params?.get('error_description') ?? undefined,
   }

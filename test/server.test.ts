@@ -174,7 +174,13 @@ test('Astro SSR renders OpenGraph cards, verification, standard.site links, 404s
         const errOk = await fetch(`${webBase}/api/client-error`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ context: 'oauth.init', name: 'OAuthCallbackError', message: 'test' }),
+          body: JSON.stringify({
+            context: 'oauth.signIn',
+            name: 'FetchResponseError',
+            message: 'Missing response Content-Type header',
+            responseUrl: 'https://example.com/.well-known/oauth-protected-resource',
+            responseStatus: 200,
+          }),
         })
         assert.equal(errOk.status, 204)
 
