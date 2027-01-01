@@ -27,6 +27,14 @@ const handleResolver = (bodyData.handleResolver ?? 'https://outof.coffee').repla
 let oauthClientPromise: Promise<BrowserOAuthClient> | undefined
 let oauthSession: OAuthSession | undefined
 let lexClient: Client | undefined
+let oauthInitPromise: ReturnType<BrowserOAuthClient['init']> | null = null
+
+function initOAuthClient(): ReturnType<BrowserOAuthClient['init']> {
+  if (!oauthInitPromise) {
+    oauthInitPromise = getOAuthClient().then((oauth) => oauth.init())
+  }
+  return oauthInitPromise
+}
 
 function getOAuthClient(): Promise<BrowserOAuthClient> {
   if (!oauthClientPromise) {
@@ -562,8 +570,8 @@ async function boot(): Promise<void> {
   })
 
   try {
-    const oauth = await getOAuthClient()
-    const restored = await oauth.init()
+    const restored = await initOAuthClient()
+    
     if (restored) {
       oauthSession = restored.session
       lexClient = new Client(restored.session)
