@@ -129,6 +129,8 @@ test('Astro SSR renders OpenGraph cards, verification, standard.site links, 404s
         const homeHtml = await home.text()
         assert.match(homeHtml, /Winter boots/)
         assert.match(homeHtml, /Verified/)
+        assert.match(homeHtml, /id="sign-in-handle"[^>]*disabled/)
+        assert.match(homeHtml, /id="sign-in-btn"[^>]*disabled/)
 
         const profile = await fetch(`${webBase}/profile/${did}`)
         assert.equal(profile.status, 200)

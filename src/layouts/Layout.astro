@@ -62,8 +62,8 @@ const canonicalUrl = `${config.siteUrl}${canonicalPath}`
       <button id="sign-out-btn" type="button">Sign out</button>
     </nav>
     <form id="sign-in-form" class="sign-in">
-      <input id="sign-in-handle" name="handle" required aria-label="Your handle" placeholder="user.outof.coffee">
-      <button type="submit">Sign in</button>
+      <input id="sign-in-handle" name="handle" required disabled aria-label="Your handle" placeholder="user.outof.coffee">
+      <button id="sign-in-btn" type="submit" disabled>Sign in</button>
     </form>
   </header>
   <p id="auth-error" role="alert" hidden></p>

@@ -273,6 +273,7 @@ function wireProfileEditor(own: Client): void {
       }
     }
     renderWays()
+    saveBtn.disabled = true
     dialog.showModal()
 
     try {
@@ -290,6 +291,9 @@ function wireProfileEditor(own: Client): void {
       }
     } catch (cause) {
       console.error(cause)
+      setStatus('Could not load your latest profile.')
+    } finally {
+      saveBtn.disabled = false
     }
   })
 
@@ -519,6 +523,7 @@ async function boot(): Promise<void> {
 
   const signInForm = document.querySelector<HTMLFormElement>('#sign-in-form')
   const handleInput = document.querySelector<HTMLInputElement>('#sign-in-handle')
+  const signInBtn = document.querySelector<HTMLButtonElement>('#sign-in-btn')
   const signedInNav = document.querySelector<HTMLElement>('#signed-in-nav')
   const signOutBtn = document.querySelector<HTMLButtonElement>('#sign-out-btn')
   const ownProfileLink = document.querySelector<HTMLAnchorElement>('#own-profile-link')
@@ -528,6 +533,7 @@ async function boot(): Promise<void> {
     showError('')
     const handle = handleInput?.value.trim().replace(/^@/, '') ?? ''
     if (!handle) return
+    if (signInBtn) signInBtn.disabled = true
     try {
       const oauth = await getOAuthClient()
       await oauth.signIn(handle)
@@ -535,6 +541,7 @@ async function boot(): Promise<void> {
       console.error(cause)
       reportClientError('oauth.signIn', cause)
       showError('Could not sign in with that handle.')
+      if (signInBtn) signInBtn.disabled = false
     }
   })
 
@@ -558,11 +565,16 @@ async function boot(): Promise<void> {
         ownProfileLink.hidden = false
       }
       wireProfileEditor(lexClient)
+    } else {
+      if (handleInput) handleInput.disabled = false
+      if (signInBtn) signInBtn.disabled = false
     }
   } catch (cause) {
     console.error(cause)
     reportClientError('oauth.init', cause)
     showError('Sign-in is not available right now.')
+    if (handleInput) handleInput.disabled = false
+    if (signInBtn) signInBtn.disabled = false
   }
 
   await wireRequestNew(lexClient)
